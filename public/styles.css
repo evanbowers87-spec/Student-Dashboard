@@ -1,0 +1,475 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: #0b1220;
+    color: white;
+}
+
+/* =========================
+   PANEL LAYOUT
+========================= */
+
+.setup-panel{
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 42vw;
+    min-width: 380px;
+
+    min-height: 520px;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 20px;
+
+    padding: 40px;
+
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(25px);
+
+    border-radius: 28px;
+
+    border:
+        1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.3);
+
+    color: white;
+
+    text-align: center;
+}
+
+.setup-title{
+
+    margin: 0;
+
+    font-size: 2.5rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.setup-subtitle{
+
+    margin: 0;
+
+    width: 80%;
+
+    color: rgba(255,255,255,0.8);
+
+    font-size: 1rem;
+
+    line-height: 1.5;
+}
+
+.instruction-box{
+
+    width: 85%;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+
+    text-align: left;
+}
+
+.instruction-title{
+
+    margin-top: 0;
+
+    margin-bottom: 12px;
+
+    font-weight: 600;
+
+    font-size: 1rem;
+}
+
+.instruction-list{
+
+    margin: 0;
+
+    padding-left: 20px;
+
+    color: rgba(255,255,255,0.85);
+
+    line-height: 1.8;
+}
+
+.setup-panel input{
+
+    width: 85%;
+
+    padding: 14px 18px;
+
+    border-radius: 14px;
+
+    border: none;
+
+    outline: none;
+
+    background:
+        rgba(255,255,255,0.15);
+
+    color: white;
+
+    font-size: 1rem;
+
+    transition: 0.2s;
+}
+
+.setup-panel input::placeholder{
+
+    color:
+        rgba(255,255,255,0.55);
+}
+
+.setup-panel input:focus{
+
+    background:
+        rgba(255,255,255,0.22);
+}
+
+.setup-panel button{
+
+    width: 85%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.setup-panel button:hover{
+
+    transform: translateY(-2px);
+
+    background:
+        rgba(255,255,255,0.92);
+}
+
+.setup-footer{
+
+    font-size: 0.85rem;
+
+    color:
+        rgba(255,255,255,0.6);
+
+    margin-top: 5px;
+}
+
+
+
+
+.panel {
+    width: 33.33%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   WEATHER PANEL
+========================= */
+
+.weather-panel {
+    background: linear-gradient(135deg, #1bc6cc, #3a86ff);
+}
+
+.weather-card {
+    width: 85%;
+    max-width: 360px;
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+#weatherIcon {
+    width: 140px;
+    margin-bottom: 10px;
+}
+
+#city {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+#temperature {
+    font-size: 4rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+#description {
+    margin-bottom: 20px;
+    opacity: 0.85;
+    text-transform: capitalize;
+}
+
+.weather-details {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.detail-box {
+    background: rgba(255,255,255,0.15);
+    padding: 12px;
+    border-radius: 12px;
+    min-width: 100px;
+}
+
+/* =========================
+   CANVAS PANEL
+========================= */
+
+.canvas-panel {
+    background: linear-gradient(135deg, #0f172a, #111827);
+}
+
+.canvas-card {
+    width: 90%;
+    height: 85vh;
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.canvas-header {
+    margin-bottom: 18px;
+}
+
+.canvas-header h1 {
+    font-size: 1.8rem;
+}
+
+.canvas-header p {
+    font-size: 0.9rem;
+    opacity: 0.65;
+}
+
+/* EVENTS LIST */
+
+.events-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* EVENT CARD */
+
+.event {
+    background: rgba(255,255,255,0.08);
+    padding: 14px 16px;
+    border-radius: 14px;
+    border-left: 4px solid #4cc9f0;
+    transition: 0.2s ease;
+}
+
+.event:hover {
+    transform: translateX(5px);
+    background: rgba(255,255,255,0.12);
+}
+
+/* EVENT TEXT */
+
+.event-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.event-date {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* LOADING */
+
+.loading {
+    opacity: 0.7;
+    font-size: 0.95rem;
+}
+
+/* SCROLLBAR CLEAN */
+
+.events-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.events-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+}
+
+/* =========================
+   THIRD PANEL
+========================= */
+
+.placeholder-panel {
+    background: #0a0f1c;
+}
+
+.placeholder-content {
+    text-align: center;
+    opacity: 0.6;
+    padding: 20px;
+}
+
+.placeholder-content h1 {
+    margin-bottom: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .panel {
+        width: 100%;
+        height: 33.33vh;
+    }
+}
+
+.hoverCard {
+    transition: 0.3s ease;
+}
+
+.hoverCard:hover {
+    transform: translateY(-5px);
+}
+
+
+.placeholder-content{
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 15px;
+
+    padding: 30px;
+
+    height: 100%;
+}
+
+.artwork-wrapper{
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    filter:
+        brightness(1.2)
+        contrast(1.05);
+}
+
+#songArtwork{
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+#songTitle{
+
+    margin: 0;
+
+    font-size: 1.5rem;
+}
+
+#songArtist{
+
+    margin: 0;
+
+    opacity: 0.8;
+
+    font-size: 1rem;
+}
+
+#dailyQuote{
+
+    margin-top: 15px;
+
+    font-style: italic;
+
+    opacity: 0.85;
+
+    line-height: 1.6;
+
+    width: 80%;
+}

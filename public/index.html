@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="setup-panel">
+
+        <h1 class="setup-title">
+            Student Dashboard
+        </h1>
+
+        <p class="setup-subtitle">
+            Connect your Canvas calendar
+            to personalize your dashboard.
+        </p>
+
+        <div class="instruction-box">
+
+            <p class="instruction-title">
+                How to find your Canvas feed:
+            </p>
+
+            <ol class="instruction-list">
+                <li>Open Canvas</li>
+                <li>Go to Calendar</li>
+                <li>Click “Calendar Feed”</li>
+                <li>Copy the ICS link</li>
+                <li>Paste it below</li>
+            </ol>
+
+        </div>
+
+        <input
+            type="text"
+            id="feedInput"
+            placeholder="Paste Canvas ICS Feed Here"
+        >
+
+        <button id="saveFeed">
+            Connect Dashboard
+        </button>
+
+        <p class="setup-footer">
+            Your feed is stored locally on your device.
+        </p>
+
+    </div>
+    <!-- ========================= -->
+    <!-- WEATHER PANEL -->
+    <!-- ========================= -->
+    <section class="panel weather-panel">
+
+        <div class="weather-card hoverCard">
+
+            <img
+                src="weatherImages/cloudy.png"
+                id="weatherIcon"
+                alt="Weather Icon"
+            >
+
+            <h1 id="city">Fort Collins</h1>
+
+            <h2 id="temperature">78°</h2>
+
+            <p id="description">Overcast Clouds</p>
+
+            <div class="weather-details">
+
+                <div class="detail-box">
+                    <span class="label">Wind</span>
+                    <span class="value wind-value">0 mph</span>
+                </div>
+
+                <div class="detail-box">
+                    <span class="label">Humidity</span>
+                    <span class="value humidity-value">0%</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- CANVAS PANEL -->
+    <!-- ========================= -->
+    <section class="panel canvas-panel">
+
+        <div class="canvas-card hoverCard">
+
+            <div class="canvas-header">
+                <h1>Canvas</h1>
+                <p>Upcoming assignments & deadlines</p>
+            </div>
+
+            <div id="calendarEvents" class="events-list">
+
+                <div class="loading">Loading assignments...</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- THIRD PANEL -->
+    <!-- ========================= -->
+    <section class="panel placeholder-panel">
+
+        <div class="placeholder-content hoverCard">
+
+            <h1>
+                Song of the Day
+            </h1>
+            <div class="artwork-wrapper">
+                <img
+                    id="songArtwork"
+                    src=""
+                    alt="Album Art"
+                >
+            </div>
+
+            <h2 id="songTitle">
+                Loading...
+            </h2>
+
+            <p id="songArtist">
+                Artist
+            </p>
+
+            <p id="dailyQuote">
+                Quote of the day
+            </p>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
