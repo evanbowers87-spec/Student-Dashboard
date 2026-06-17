@@ -473,3 +473,91 @@ body {
 
     width: 80%;
 }
+
+
+/* =========================
+   🔥 MOBILE + TABLET UPGRADE
+========================= */
+
+@media (max-width: 900px) {
+
+    body {
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+    }
+
+    .panel {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    /* make cards breathe more */
+    .weather-card,
+    .canvas-card,
+    .placeholder-content {
+        width: 92%;
+        max-width: 500px;
+    }
+
+    /* reduce extreme scaling */
+    #temperature {
+        font-size: 3rem;
+    }
+
+    #weatherIcon {
+        width: 110px;
+    }
+
+    /* Canvas panel fixes */
+    .canvas-card {
+        height: auto;
+        min-height: 80vh;
+    }
+
+    .events-list {
+        max-height: 60vh;
+    }
+
+    /* Song panel spacing */
+    .artwork-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+    /* Setup panel becomes full screen card */
+    .setup-panel {
+        width: 90vw;
+        min-width: unset;
+        min-height: unset;
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .setup-title {
+        font-size: 2rem;
+    }
+
+    .setup-subtitle {
+        font-size: 0.9rem;
+        width: 95%;
+    }
+
+    .setup-panel input,
+    .setup-panel button {
+        width: 100%;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+button, input {
+    font-size: 16px; /* prevents iOS zoom */
+}
+body {
+    -webkit-font-smoothing: antialiased;
+}
