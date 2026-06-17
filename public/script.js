@@ -174,75 +174,76 @@ async function loadCanvasEvents() {
     const eventsContainer =
         document.getElementById("calendarEvents");
 
+    const feed =
+        localStorage.getItem("canvasFeed");
+
+    if (!feed) {
+
+        eventsContainer.innerHTML = `
+            <div class="loading">
+                Add your Canvas feed above.
+            </div>
+        `;
+
+        return;
+    }
+
     try {
 
-const feed =
-    localStorage.getItem("canvasFeed");
+        const response =
+            await fetch(
+                `/events?feed=${encodeURIComponent(feed)}`
+            );
 
-if (!feed) {
+        // 🚨 If server returns bad response, throw error
+        if (!response.ok) {
+            throw new Error("Invalid Canvas feed");
+        }
 
-    eventsContainer.innerHTML = `
-        <div class="loading">
-            Add your Canvas feed above.
-        </div>
-    `;
-
-    return;
-}
-
-const response =
-    await fetch(
-        `/events?feed=${encodeURIComponent(feed)}`
-    );
-
-        const data = await response.json();
+        const data =
+            await response.json();
 
         eventsContainer.innerHTML = "";
 
         const now = new Date();
 
-        // Only future events
         const futureEvents =
             data.filter(event =>
                 new Date(event.start) > now
             );
 
-        // First 10 events
-        futureEvents
-            .slice(0, 10)
-            .forEach(event => {
+        futureEvents.slice(0, 10).forEach(event => {
 
-                const eventDiv =
-                    document.createElement("div");
+            const eventDiv =
+                document.createElement("div");
 
-                eventDiv.classList.add("event");
+            eventDiv.classList.add("event");
 
-                const date =
-                    new Date(event.start);
+            const date =
+                new Date(event.start);
 
-                eventDiv.innerHTML = `
-                    <div class="event-title">
-                        ${event.title}
-                    </div>
+            eventDiv.innerHTML = `
+                <div class="event-title">
+                    ${event.title}
+                </div>
 
-                    <div class="event-date">
-                        ${date.toLocaleDateString([], {
-                            weekday: "short",
-                            month: "short",
-                            day: "numeric"
-                        })}
-                        •
-                        ${date.toLocaleTimeString([], {
-                            hour: "numeric",
-                            minute: "2-digit"
-                        })}
-                    </div>
-                `;
+                <div class="event-date">
+                    ${date.toLocaleDateString([], {
+                        weekday: "short",
+                        month: "short",
+                        day: "numeric"
+                    })}
+                    •
+                    ${date.toLocaleTimeString([], {
+                        hour: "numeric",
+                        minute: "2-digit"
+                    })}
+                </div>
+            `;
 
-                eventsContainer.appendChild(eventDiv);
-            });
+            eventsContainer.appendChild(eventDiv);
+        });
 
-        // No events
         if (futureEvents.length === 0) {
 
             eventsContainer.innerHTML = `
@@ -255,14 +256,18 @@ const response =
     }
     catch (error) {
 
-        console.error(
-            "Canvas events failed:",
-            error
-        );
+        console.error("Canvas error:", error);
+
+        // 🚨 AUTO RECOVERY: remove bad feed
+        localStorage.removeItem("canvasFeed");
+
+        // show setup panel again
+        document.querySelector(".setup-panel")
+            .style.display = "flex";
 
         eventsContainer.innerHTML = `
             <div class="loading">
-                Failed to load Canvas events.
+                Invalid Canvas feed. Please reconnect.
             </div>
         `;
     }
